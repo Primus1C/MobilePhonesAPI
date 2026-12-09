@@ -1035,6 +1035,25 @@
 		</right>
 	</object>
 	<object>
+		<name>InformationRegister.БуферСканированияДляОстатков</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Update</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>TotalsControl</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>Document._Инвойс.TabularSection.ВКД_Товары.Attribute.Наценка</name>
 		<right>
 			<name>Edit</name>
@@ -1548,13 +1567,6 @@
 		</right>
 	</object>
 	<object>
-		<name>Document.КорректировкаИнвойса</name>
-		<right>
-			<name>Read</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
 		<name>Catalog.Контрагенты</name>
 		<right>
 			<name>Read</name>
@@ -1990,6 +2002,25 @@
 		</right>
 	</object>
 	<object>
+		<name>ExchangePlan.ОбменFinCore</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Insert</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Update</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Delete</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>Catalog.Фирмы.Attribute.КаталогИзображений</name>
 		<right>
 			<name>View</name>
@@ -2360,29 +2391,6 @@
 		</right>
 	</object>
 	<object>
-		<name>AccumulationRegister.ТоварыВДороге</name>
-		<right>
-			<name>Read</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>Update</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>Edit</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>TotalsControl</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
 		<name>Document.ИнвойсЗакупки.Attribute.ДатаИнспекции</name>
 		<right>
 			<name>View</name>
@@ -2483,6 +2491,13 @@
 		<right>
 			<name>Edit</name>
 			<value>false</value>
+		</right>
+	</object>
+	<object>
+		<name>Document.КорректировкаРегистров</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
 		</right>
 	</object>
 	<object>

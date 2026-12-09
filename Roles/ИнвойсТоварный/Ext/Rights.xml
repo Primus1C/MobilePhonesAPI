@@ -29,6 +29,41 @@
 		</right>
 	</object>
 	<object>
+		<name>Catalog.СхемыРаспознавания</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Insert</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Update</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Delete</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InputByString</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>ReadDataHistory</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>UpdateDataHistory</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>Constant.Сооб_ДнейДоУдаления</name>
 		<right>
 			<name>Read</name>
@@ -251,13 +286,6 @@
 		</right>
 	</object>
 	<object>
-		<name>AccumulationRegister.ОстаткиТовара.Resource.Резерв</name>
-		<right>
-			<name>Edit</name>
-			<value>false</value>
-		</right>
-	</object>
-	<object>
 		<name>CommonAttribute.КемСоздан</name>
 		<right>
 			<name>View</name>
@@ -445,6 +473,17 @@
 		</right>
 		<right>
 			<name>TotalsControl</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Constant.АдресСервисаРаспознаванияИнвойсов</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
 			<value>true</value>
 		</right>
 	</object>
@@ -1057,6 +1096,17 @@
 		<name>Constant.ИспользоватьСжатие</name>
 		<right>
 			<name>Read</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>InformationRegister.БуферСканированияДляОстатков</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
 			<value>true</value>
 		</right>
 	</object>
@@ -1857,6 +1907,13 @@
 		</right>
 	</object>
 	<object>
+		<name>Document._Инвойс.Command.ЗагрузитьИнвойс</name>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>CommonForm.ПечатьТаблицы</name>
 		<right>
 			<name>View</name>
@@ -1879,6 +1936,25 @@
 		</right>
 		<right>
 			<name>ReadDataHistory</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>ExchangePlan.ОбменFinCore</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Insert</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Update</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Delete</name>
 			<value>true</value>
 		</right>
 	</object>
@@ -2348,7 +2424,7 @@
 		</right>
 	</object>
 	<object>
-		<name>Report._ОплатыЗаПериодИсходящие</name>
+		<name>Report.СтатусыИнвойсов</name>
 		<right>
 			<name>Use</name>
 			<value>true</value>
@@ -2367,6 +2443,13 @@
 		<right>
 			<name>Edit</name>
 			<value>false</value>
+		</right>
+	</object>
+	<object>
+		<name>Constant.АПИ_ГруппаНовойНоменклатуры</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
 		</right>
 	</object>
 	<object>
@@ -2474,29 +2557,6 @@
 		</right>
 	</object>
 	<object>
-		<name>AccumulationRegister.ТоварыВДороге</name>
-		<right>
-			<name>Read</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>Update</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>Edit</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>TotalsControl</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
 		<name>SessionParameter.НачальнаяДатаПлатежногоКалендаряЗакупок</name>
 		<right>
 			<name>Get</name>
@@ -2548,6 +2608,13 @@
 		</right>
 	</object>
 	<object>
+		<name>Document.КорректировкаРегистров</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>Catalog.Пользователи.Attribute.Скорость</name>
 		<right>
 			<name>View</name>
@@ -2593,6 +2660,40 @@
 		<right>
 			<name>Edit</name>
 			<value>false</value>
+		</right>
+	</object>
+	<object>
+		<name>InformationRegister.СоответствиеНоменклатурыПоставщиков</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Update</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>TotalsControl</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>ReadDataHistory</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Constant.КлючСервисаРаспознаванияИнвойсов</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
 		</right>
 	</object>
 	<object>
@@ -3009,6 +3110,49 @@
 		</right>
 	</object>
 	<object>
+		<name>Task.Задача</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Insert</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Update</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InteractiveInsert</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Edit</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InputByString</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InteractiveActivate</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Execute</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InteractiveExecute</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>CommonAttribute.КемСохранен</name>
 		<right>
 			<name>View</name>
@@ -3095,6 +3239,13 @@
 #Иначе 
 #КонецЕсли</condition>
 			</restrictionByCondition>
+		</right>
+	</object>
+	<object>
+		<name>Catalog.УчетныеЗаписиИнтеграции</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
 		</right>
 	</object>
 	<object>
@@ -3442,17 +3593,6 @@
 		</right>
 	</object>
 	<object>
-		<name>Report._ВзаиморасчетыСКонтрагентами</name>
-		<right>
-			<name>Use</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
 		<name>AccumulationRegister.ОстаткиТовара.Dimension.Фирма</name>
 		<right>
 			<name>Edit</name>
@@ -3563,6 +3703,17 @@
 		<right>
 			<name>Edit</name>
 			<value>false</value>
+		</right>
+	</object>
+	<object>
+		<name>DataProcessor.РазметкаСхемыРаспознавания</name>
+		<right>
+			<name>Use</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
 		</right>
 	</object>
 	<object>

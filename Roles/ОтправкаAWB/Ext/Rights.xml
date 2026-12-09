@@ -131,6 +131,25 @@
 		</right>
 	</object>
 	<object>
+		<name>ExchangePlan.ОбменFinCore</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Insert</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Update</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Delete</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>Document.ОтправкаAWB</name>
 		<right>
 			<name>Read</name>
@@ -212,6 +231,13 @@
 		</right>
 		<right>
 			<name>Set</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Document.КорректировкаРегистров</name>
+		<right>
+			<name>Read</name>
 			<value>true</value>
 		</right>
 	</object>

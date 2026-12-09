@@ -15,8 +15,14 @@
 				<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
 				<ExtendedTooltip name="ФормаОтчетОплатыПоИнвойсамОплатыПоИнвойсамРасширеннаяПодсказка" id="110"/>
 			</Button>
+			<Button name="ФормаДокумент_ИнвойсЗагрузитьИнвойс" id="200">
+				<Type>CommandBarButton</Type>
+				<CommandName>Document._Инвойс.Command.ЗагрузитьИнвойс</CommandName>
+				<ExtendedTooltip name="ФормаДокумент_ИнвойсЗагрузитьИнвойсРасширеннаяПодсказка" id="201"/>
+			</Button>
 			<Button name="ФормаОбновить" id="57">
 				<Type>CommandBarButton</Type>
+				<Representation>Picture</Representation>
 				<CommandName>Form.StandardCommand.Refresh</CommandName>
 				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
 				<ExtendedTooltip name="ФормаОбновитьРасширеннаяПодсказка" id="58"/>
@@ -230,14 +236,14 @@
 								<xr:Value name="Role.ИнвойсТоварный">true</xr:Value>
 								<xr:Value name="Role.Логистика">true</xr:Value>
 								<xr:Value name="Role.Бухгалтерия">true</xr:Value>
-								<xr:Value name="Role.Зарплата">false</xr:Value>
-								<xr:Value name="Role.Телеграм">false</xr:Value>
+								<xr:Value name="Role.ДокументыЗарплата">false</xr:Value>
+								<xr:Value name="cd86a3ea-efcd-4f03-b352-9873161e34fe">false</xr:Value>
 								<xr:Value name="Role.СверкаСПоставщиками">false</xr:Value>
 								<xr:Value name="Role.МетреонПолный">true</xr:Value>
 								<xr:Value name="Role.МетреонМенеджер">true</xr:Value>
-								<xr:Value name="Role.МетреонПеремещение">false</xr:Value>
+								<xr:Value name="b5af719e-4b63-4161-89d1-44f08a361801">false</xr:Value>
 								<xr:Value name="Role.МетреонЛогистика">true</xr:Value>
-								<xr:Value name="Role.МетреонСклад">false</xr:Value>
+								<xr:Value name="4f43becd-6809-470d-9624-ef63bd022db0">false</xr:Value>
 								<xr:Value name="Role.Разработка">false</xr:Value>
 							</UserVisible>
 							<Title>
@@ -349,7 +355,7 @@
 						</CheckBoxField>
 					</ChildItems>
 				</ColumnGroup>
-				<LabelField name="ВКД_СтатусДокумента" id="40">
+				<LabelField name="СтатусДокумента" id="40">
 					<DataPath>Список.Статус</DataPath>
 					<Title>
 						<v8:item>
@@ -361,11 +367,12 @@
 							<v8:content>Status</v8:content>
 						</v8:item>
 					</Title>
-					<ContextMenu name="ВКД_СтатусДокументаКонтекстноеМеню" id="41"/>
-					<ExtendedTooltip name="ВКД_СтатусДокументаРасширеннаяПодсказка" id="42"/>
+					<ContextMenu name="СтатусДокументаКонтекстноеМеню" id="41"/>
+					<ExtendedTooltip name="СтатусДокументаРасширеннаяПодсказка" id="42"/>
 				</LabelField>
 				<LabelField name="СтатусОплаты" id="83">
 					<DataPath>Список.СтатусОплаты</DataPath>
+					<Visible>false</Visible>
 					<ContextMenu name="СтатусОплатыКонтекстноеМеню" id="84"/>
 					<ExtendedTooltip name="СтатусОплатыРасширеннаяПодсказка" id="85"/>
 				</LabelField>
@@ -610,11 +617,40 @@
 						</LabelField>
 					</ChildItems>
 				</ColumnGroup>
-				<LabelField name="Менеджер" id="80">
-					<DataPath>Список.Менеджер</DataPath>
-					<ContextMenu name="МенеджерКонтекстноеМеню" id="81"/>
-					<ExtendedTooltip name="МенеджерРасширеннаяПодсказка" id="82"/>
+				<LabelField name="Отправитель" id="202">
+					<DataPath>Список.Отправитель</DataPath>
+					<ContextMenu name="ОтправительКонтекстноеМеню" id="203"/>
+					<ExtendedTooltip name="ОтправительРасширеннаяПодсказка" id="204"/>
 				</LabelField>
+				<ColumnGroup name="ГруппаМенеджер" id="205">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа менеджер</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Менеджер(ы)</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>InCell</Group>
+					<ExtendedTooltip name="ГруппаМенеджерРасширеннаяПодсказка" id="206"/>
+					<ChildItems>
+						<LabelField name="Менеджер" id="80">
+							<DataPath>Список.Менеджер</DataPath>
+							<ContextMenu name="МенеджерКонтекстноеМеню" id="81"/>
+							<ExtendedTooltip name="МенеджерРасширеннаяПодсказка" id="82"/>
+						</LabelField>
+						<LabelField name="Менеджер2" id="207">
+							<DataPath>Список.Менеджер2</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<ContextMenu name="Менеджер2КонтекстноеМеню" id="208"/>
+							<ExtendedTooltip name="Менеджер2РасширеннаяПодсказка" id="209"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
 				<LabelField name="Автор" id="52">
 					<DataPath>Список.Автор</DataPath>
 					<Title>
@@ -671,11 +707,20 @@
 	Документ_Инвойс.ВКД_ДатаИнвойсаПоставщика КАК ДатаИнвойса,
 	Документ_Инвойс.Контрагент КАК Контрагент,
 	Документ_Инвойс.Контрагент.Псевдоним КАК Псевдоним,
-	Документ_Инвойс.Валюта КАК Валюта,
+		ВЫБОР
+		КОГДА Документ_Инвойс.ДокументОснование = ЗНАЧЕНИЕ(Документ.ИнвойсЗакупки.ПустаяСсылка)
+			ТОГДА Документ_Инвойс.ВалютаЗакупки
+			ИНАЧЕ Документ_Инвойс.Валюта 
+	КОНЕЦ  КАК Валюта,
 	Документ_Инвойс.ВКД_Количество КАК Количество,
 	Документ_Инвойс.Сумма КАК Сумма,
 	Документ_Инвойс.ТолькоУслуги КАК ТолькоУслуги,
-	Документ_Инвойс.ДокументОснование.Менеджер КАК Менеджер,
+	ВЫБОР
+		КОГДА Документ_Инвойс.ДокументОснование = ЗНАЧЕНИЕ(Документ.ИнвойсЗакупки.ПустаяСсылка)
+			ТОГДА Документ_Инвойс.Менеджер
+		ИНАЧЕ Документ_Инвойс.ДокументОснование.Менеджер
+	КОНЕЦ КАК Менеджер,  
+	Документ_Инвойс.Менеджер2 КАК Менеджер2,
 	Документ_Инвойс.ЕстьЗатраты КАК ЕстьЗатраты,
 	ВЫБОР
 		КОГДА Документ_Инвойс.ТолькоУслуги
@@ -688,8 +733,12 @@
 		КОГДА СостоянияИнвойсов.СтатусОплаты = ЗНАЧЕНИЕ(Перечисление.СтатусыОплаты.ПустаяСсылка)
 			ТОГДА "-"
 		ИНАЧЕ ЕСТЬNULL(СостоянияИнвойсов.СтатусОплаты, "-")
-	КОНЕЦ КАК СтатусОплаты,  
-	СостоянияИнвойсов.СтатусОплатыАвто КАК СтатусОплатыАвто,  
+	КОНЕЦ КАК СтатусОплаты,
+	ВЫБОР
+		КОГДА СостоянияИнвойсов.СтатусОплатыАвто = ЗНАЧЕНИЕ(перечисление.Долги.ПустаяСсылка)
+			ТОГДА СостоянияИнвойсов.СтатусОплаты
+		ИНАЧЕ СостоянияИнвойсов.СтатусОплатыАвто
+	КОНЕЦ КАК СтатусОплатыАвто,
 	СостоянияИнвойсов.СуммаОплаты КАК СуммаОплаты,
 	СостоянияИнвойсов.ДатаОплаты КАК ДатаПоследнейОплаты,
 	СостоянияИнвойсов.Курс КАК СреднКурсОплат,
@@ -700,11 +749,16 @@
 		ИНАЧЕ ИСТИНА
 	КОНЕЦ КАК ОшибкаВПоставках,
 	ВЫБОР
-		КОГДА ХранилищеФайлов.ОбъектСсылка ЕСТЬ NULL
+		КОГДА ХранилищеФайловОснования.ОбъектСсылка ЕСТЬ NULL
+				И ХранилищеФайловИнвойса.ОбъектСсылка ЕСТЬ NULL
 			ТОГДА ИСТИНА
 		ИНАЧЕ ЛОЖЬ
 	КОНЕЦ КАК Вложения,
-	Документ_Инвойс.КемСоздан КАК Автор,
+	ВЫБОР
+		КОГДА Документ_Инвойс.УчетнаяЗапись = ЗНАЧЕНИЕ(Справочник.УчетныеЗаписиИнтеграции.ПустаяСсылка)
+			ТОГДА Документ_Инвойс.КемСоздан
+		ИНАЧЕ Документ_Инвойс.УчетнаяЗапись
+	КОНЕЦ КАК Автор,
 	ВЫБОР
 		КОГДА ЕСТЬNULL(СообщенияОбъекта.КоличествоСообщений, 0) = 0
 			ТОГДА 0
@@ -779,10 +833,13 @@
 		ИНАЧЕ 11
 	КОНЕЦ КАК ЗначокПоставки,
 	СостоянияИнвойсов.СтатусОплатыАвто КАК Состояние,
-	Привязки.Долг КАК Долг, 
-	Документ_Инвойс.КурсУстановленВручную
-	//	И Документ_Инвойс.ДокументОснование.Валюта &lt;&gt; Документ_Инвойс.Валюта 
-		КАК КурсУстановленВручную
+	Привязки.Долг КАК Долг,
+	Документ_Инвойс.КурсУстановленВручную КАК КурсУстановленВручную,
+	ВЫБОР
+		КОГДА Документ_Инвойс.ДокументОснование = ЗНАЧЕНИЕ(Документ.ИнвойсЗакупки.ПустаяСсылка)
+			ТОГДА Документ_Инвойс.СкладОтправитель
+		ИНАЧЕ Документ_Инвойс.ДокументОснование.СкладОтправитель
+	КОНЕЦ КАК Отправитель
 ИЗ
 	Документ._Инвойс КАК Документ_Инвойс
 		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СостоянияИнвойсов КАК СостоянияИнвойсов
@@ -790,8 +847,13 @@
 		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ РАЗЛИЧНЫЕ
 			ХранилищеФайлов.ОбъектСсылка КАК ОбъектСсылка
 		ИЗ
-			РегистрСведений.ХранилищеФайлов КАК ХранилищеФайлов) КАК ХранилищеФайлов
-		ПО Документ_Инвойс.ДокументОснование = ХранилищеФайлов.ОбъектСсылка
+			РегистрСведений.ХранилищеФайлов КАК ХранилищеФайлов) КАК ХранилищеФайловОснования
+		ПО Документ_Инвойс.ДокументОснование = ХранилищеФайловОснования.ОбъектСсылка
+		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ РАЗЛИЧНЫЕ
+			ХранилищеФайлов.ОбъектСсылка КАК ОбъектСсылка
+		ИЗ
+			РегистрСведений.ХранилищеФайлов КАК ХранилищеФайлов) КАК ХранилищеФайловИнвойса
+		ПО Документ_Инвойс.Ссылка = ХранилищеФайловИнвойса.ОбъектСсылка
 		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
 			КОЛИЧЕСТВО(РАЗЛИЧНЫЕ Сооб_Сообщения.УникИдент) КАК КоличествоСообщений,
 			Сооб_Сообщения.СсылкаНаОбъект КАК СсылкаНаОбъект
@@ -1233,6 +1295,56 @@
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>СуммаОплаты</dcssch:dataPath>
 					<dcssch:field>СуммаОплаты</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Локал</dcssch:dataPath>
+					<dcssch:field>Локал</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаИнспекции</dcssch:dataPath>
+					<dcssch:field>ДатаИнспекции</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаНаСкладеОтправителя</dcssch:dataPath>
+					<dcssch:field>ДатаНаСкладеОтправителя</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЛокальныйСтатус</dcssch:dataPath>
+					<dcssch:field>ЛокальныйСтатус</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВалютаЗакупки</dcssch:dataPath>
+					<dcssch:field>ВалютаЗакупки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УчетнаяЗапись</dcssch:dataPath>
+					<dcssch:field>УчетнаяЗапись</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СкладОтправитель</dcssch:dataPath>
+					<dcssch:field>СкладОтправитель</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СуммаДоставки</dcssch:dataPath>
+					<dcssch:field>СуммаДоставки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СкладПолучатель</dcssch:dataPath>
+					<dcssch:field>СкладПолучатель</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Отправитель</dcssch:dataPath>
+					<dcssch:field>Отправитель</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отправитель</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Менеджер2</dcssch:dataPath>
+					<dcssch:field>Менеджер2</dcssch:field>
 				</Field>
 				<Parameter>
 					<dcssch:name>НачалоПериода</dcssch:name>

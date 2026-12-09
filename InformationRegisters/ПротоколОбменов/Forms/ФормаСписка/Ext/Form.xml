@@ -1,6 +1,15 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.18">
-	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаОбновить" id="40">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Refresh</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбновитьРасширеннаяПодсказка" id="41"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
 	<ChildItems>
 		<UsualGroup name="СписокКомпоновщикНастроекПользовательскиеНастройки" id="1">
 			<Title>
@@ -74,18 +83,34 @@
 					<ContextMenu name="ДатаКонтекстноеМеню" id="17"/>
 					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="18"/>
 				</LabelField>
-				<LabelField name="ШаблонURL" id="22">
-					<DataPath>Список.ШаблонURL</DataPath>
-					<DefaultItem>true</DefaultItem>
-					<ContextMenu name="ШаблонURLКонтекстноеМеню" id="23"/>
-					<ExtendedTooltip name="ШаблонURLРасширеннаяПодсказка" id="24"/>
+				<LabelField name="ТекстЗапроса" id="42">
+					<DataPath>Список.ТекстЗапроса</DataPath>
+					<ContextMenu name="ТекстЗапросаКонтекстноеМеню" id="43"/>
+					<ExtendedTooltip name="ТекстЗапросаРасширеннаяПодсказка" id="44"/>
 				</LabelField>
-				<LabelField name="HTTPМетод" id="25">
-					<DataPath>Список.HTTPМетод</DataPath>
-					<DefaultItem>true</DefaultItem>
-					<ContextMenu name="HTTPМетодКонтекстноеМеню" id="26"/>
-					<ExtendedTooltip name="HTTPМетодРасширеннаяПодсказка" id="27"/>
-				</LabelField>
+				<ColumnGroup name="ГруппаМетод" id="50">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа метод</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ГруппаМетодРасширеннаяПодсказка" id="51"/>
+					<ChildItems>
+						<LabelField name="ШаблонURL" id="22">
+							<DataPath>Список.ШаблонURL</DataPath>
+							<DefaultItem>true</DefaultItem>
+							<ContextMenu name="ШаблонURLКонтекстноеМеню" id="23"/>
+							<ExtendedTooltip name="ШаблонURLРасширеннаяПодсказка" id="24"/>
+						</LabelField>
+						<LabelField name="HTTPМетод" id="25">
+							<DataPath>Список.HTTPМетод</DataPath>
+							<DefaultItem>true</DefaultItem>
+							<ContextMenu name="HTTPМетодКонтекстноеМеню" id="26"/>
+							<ExtendedTooltip name="HTTPМетодРасширеннаяПодсказка" id="27"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
 				<LabelField name="КодСостояния" id="28">
 					<DataPath>Список.КодСостояния</DataPath>
 					<DefaultItem>true</DefaultItem>
@@ -104,17 +129,33 @@
 					<ContextMenu name="ПользовательКонтекстноеМеню" id="38"/>
 					<ExtendedTooltip name="ПользовательРасширеннаяПодсказка" id="39"/>
 				</LabelField>
-				<LabelField name="IPАдрес" id="34">
-					<DataPath>Список.IPАдрес</DataPath>
-					<DefaultItem>true</DefaultItem>
-					<ContextMenu name="IPАдресКонтекстноеМеню" id="35"/>
-					<ExtendedTooltip name="IPАдресРасширеннаяПодсказка" id="36"/>
-				</LabelField>
-				<LabelField name="ИмяСервиса" id="19">
-					<DataPath>Список.ИмяСервиса</DataPath>
-					<DefaultItem>true</DefaultItem>
-					<ContextMenu name="ИмяСервисаКонтекстноеМеню" id="20"/>
-					<ExtendedTooltip name="ИмяСервисаРасширеннаяПодсказка" id="21"/>
+				<ColumnGroup name="ГруппаАдрес" id="48">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа адрес</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ГруппаАдресРасширеннаяПодсказка" id="49"/>
+					<ChildItems>
+						<LabelField name="IPАдрес" id="34">
+							<DataPath>Список.IPАдрес</DataPath>
+							<DefaultItem>true</DefaultItem>
+							<ContextMenu name="IPАдресКонтекстноеМеню" id="35"/>
+							<ExtendedTooltip name="IPАдресРасширеннаяПодсказка" id="36"/>
+						</LabelField>
+						<LabelField name="ИмяСервиса" id="19">
+							<DataPath>Список.ИмяСервиса</DataPath>
+							<DefaultItem>true</DefaultItem>
+							<ContextMenu name="ИмяСервисаКонтекстноеМеню" id="20"/>
+							<ExtendedTooltip name="ИмяСервисаРасширеннаяПодсказка" id="21"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
+				<LabelField name="ТекстОшибки" id="45">
+					<DataPath>Список.ТекстОшибки</DataPath>
+					<ContextMenu name="ТекстОшибкиКонтекстноеМеню" id="46"/>
+					<ExtendedTooltip name="ТекстОшибкиРасширеннаяПодсказка" id="47"/>
 				</LabelField>
 			</ChildItems>
 		</Table>
@@ -151,5 +192,62 @@
 				</ListSettings>
 			</Settings>
 		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection/>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Список.ТекстОшибки</dcsset:left>
+						<dcsset:comparisonType>Filled</dcsset:comparisonType>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>КодСостояния</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Список.КодСостояния</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:decimal">200</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#008000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>КодСостояния</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Список.КодСостояния</dcsset:left>
+						<dcsset:comparisonType>GreaterOrEqual</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:decimal">400</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
 	</Attributes>
 </Form>

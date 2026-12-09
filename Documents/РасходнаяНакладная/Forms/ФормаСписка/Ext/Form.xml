@@ -188,6 +188,7 @@
 			</SearchControlAddition>
 			<Events>
 				<Event name="Selection">СписокВыбор</Event>
+				<Event name="BeforeAddRow">СписокПередНачаломДобавления</Event>
 			</Events>
 			<ChildItems>
 				<LabelField name="Дата" id="22">
@@ -390,7 +391,13 @@
 	Докум.Строк КАК Строк,
 	Докум.СуммаПривязано КАК СуммаПривязано,
 	Докум.Склад КАК Склад,
-	Докум.КемСоздан КАК КемСоздан,
+	//Докум.КемСоздан КАК КемСоздан,
+	ВЫБОР 
+		КОГДА Докум.УчетнаяЗапись = ЗНАЧЕНИЕ(Справочник.УчетныеЗаписиИнтеграции.ПустаяСсылка)
+			ТОГДА Докум.КемСоздан
+		ИНАЧЕ
+			Докум.УчетнаяЗапись
+	КОНЕЦ КАК КемСоздан,
 	Докум.Создан КАК Создан,
 	Докум.КемСохранен КАК КемСохранен,
 	Докум.Сохранен КАК Сохранен,
@@ -612,12 +619,24 @@
 					</dcssch:title>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Консигнация</dcssch:dataPath>
-					<dcssch:field>Консигнация</dcssch:field>
-				</Field>
-				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>КонтрагентПсевдоним</dcssch:dataPath>
 					<dcssch:field>КонтрагентПсевдоним</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Комиссия</dcssch:dataPath>
+					<dcssch:field>Комиссия</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СкладКомиссии</dcssch:dataPath>
+					<dcssch:field>СкладКомиссии</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Сборщик</dcssch:dataPath>
+					<dcssch:field>Сборщик</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УчетнаяЗапись</dcssch:dataPath>
+					<dcssch:field>УчетнаяЗапись</dcssch:field>
 				</Field>
 				<Parameter>
 					<dcssch:name>Период</dcssch:name>
@@ -895,14 +914,12 @@
 				<xr:Value name="Role.ИнвойсТоварный">false</xr:Value>
 				<xr:Value name="Role.Логистика">false</xr:Value>
 				<xr:Value name="Role.Бухгалтерия">false</xr:Value>
-				<xr:Value name="Role.Зарплата">false</xr:Value>
-				<xr:Value name="Role.Телеграм">false</xr:Value>
+				<xr:Value name="Role.ДокументыЗарплата">false</xr:Value>
+				<xr:Value name="cd86a3ea-efcd-4f03-b352-9873161e34fe">false</xr:Value>
 				<xr:Value name="Role.СверкаСПоставщиками">false</xr:Value>
 				<xr:Value name="Role.МетреонПолный">false</xr:Value>
 				<xr:Value name="Role.МетреонМенеджер">false</xr:Value>
-				<xr:Value name="Role.МетреонПеремещение">false</xr:Value>
 				<xr:Value name="Role.МетреонЛогистика">false</xr:Value>
-				<xr:Value name="Role.МетреонСклад">false</xr:Value>
 				<xr:Value name="Role.Разработка">true</xr:Value>
 			</Use>
 			<Action>Служба</Action>
@@ -931,6 +948,14 @@
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
 	</Commands>
+	<Parameters>
+		<Parameter name="ОтборПоКомиссии">
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<KeyParameter>true</KeyParameter>
+		</Parameter>
+	</Parameters>
 	<CommandInterface>
 		<CommandBar>
 			<Item>

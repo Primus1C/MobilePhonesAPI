@@ -166,6 +166,11 @@
 							<ContextMenu name="НаименованиеКонтекстноеМеню" id="49"/>
 							<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="50"/>
 						</LabelField>
+						<LabelField name="Псевдоним" id="72">
+							<DataPath>Список.Псевдоним</DataPath>
+							<ContextMenu name="ПсевдонимКонтекстноеМеню" id="73"/>
+							<ExtendedTooltip name="ПсевдонимРасширеннаяПодсказка" id="74"/>
+						</LabelField>
 						<CheckBoxField name="ЕстьДолгПоставщику" id="66">
 							<DataPath>Список.ЕстьДолгПоставщику</DataPath>
 							<Title>
@@ -327,7 +332,7 @@
 	Спр.Создан,
 	Спр.КемСохранен,
 	Спр.Сохранен,
-	Спр.Предопределенный,
+	Спр.Псевдоним,
 	ВЫБОР КОГДА (ЕСТЬNULL(Рег.ДолгПоставщикуОстаток, 0) &lt;&gt; 0) ИЛИ (ЕСТЬNULL(Рег.ПредоплатаПоставщикуОстаток, 0) &lt;&gt; 0) ТОГДА ИСТИНА ИНАЧЕ ЛОЖЬ КОНЕЦ КАК ЕстьДолгПоставщику,
 	ВЫБОР КОГДА (ЕСТЬNULL(Рег.ДолгПокупателяОстаток, 0) &lt;&gt; 0) ИЛИ (ЕСТЬNULL(Рег.ПредоплатаПокупателяОстаток, 0) &lt;&gt; 0) ТОГДА ИСТИНА ИНАЧЕ ЛОЖЬ КОНЕЦ КАК ЕстьДолгПокупателя,
 	Спр.ИмяПредопределенныхДанных
@@ -502,6 +507,26 @@
 					<dcssch:dataPath>Док</dcssch:dataPath>
 					<dcssch:field>Док</dcssch:field>
 				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПривязыватьИнвойсы</dcssch:dataPath>
+					<dcssch:field>ПривязыватьИнвойсы</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПроцентКомиссионногоВознаграждения</dcssch:dataPath>
+					<dcssch:field>ПроцентКомиссионногоВознаграждения</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Комиссионер</dcssch:dataPath>
+					<dcssch:field>Комиссионер</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СкладКомиссии</dcssch:dataPath>
+					<dcssch:field>СкладКомиссии</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Ассортимент</dcssch:dataPath>
+					<dcssch:field>Ассортимент</dcssch:field>
+				</Field>
 				<Parameter>
 					<dcssch:name>Период</dcssch:name>
 					<dcssch:title xsi:type="v8:LocalStringType">
@@ -553,7 +578,6 @@
 						<dcsset:viewMode>Normal</dcsset:viewMode>
 						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
 					</dcsset:filter>
-					<dcsset:dataParameters/>
 					<dcsset:order>
 						<dcsset:viewMode>Normal</dcsset:viewMode>
 						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>

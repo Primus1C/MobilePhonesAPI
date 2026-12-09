@@ -622,6 +622,17 @@
 		</right>
 	</object>
 	<object>
+		<name>InformationRegister.БуферСканированияДляОстатков</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>FilterCriterion.СвязанныеДокументы</name>
 		<right>
 			<name>View</name>
@@ -1444,6 +1455,13 @@
 		<name>Subsystem.Продажи</name>
 		<right>
 			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Document.КорректировкаРегистров</name>
+		<right>
+			<name>Read</name>
 			<value>true</value>
 		</right>
 	</object>

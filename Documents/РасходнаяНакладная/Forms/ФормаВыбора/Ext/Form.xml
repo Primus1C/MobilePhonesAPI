@@ -1,9 +1,11 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.18">
 	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
 		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="BeforeClose">ПередЗакрытием</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
@@ -123,6 +125,13 @@
 					<ContextMenu name="КемСозданКонтекстноеМеню" id="38"/>
 					<ExtendedTooltip name="КемСозданРасширеннаяПодсказка" id="39"/>
 				</LabelField>
+				<CheckBoxField name="Отправлено" id="43">
+					<DataPath>Список.Отправлено</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ОтправленоКонтекстноеМеню" id="44"/>
+					<ExtendedTooltip name="ОтправленоРасширеннаяПодсказка" id="45"/>
+				</CheckBoxField>
 			</ChildItems>
 		</Table>
 	</ChildItems>
@@ -153,14 +162,19 @@
 	Докум.Строк КАК Строк,
 	Докум.СуммаПривязано КАК СуммаПривязано,
 	Докум.Склад КАК Склад,
-	Докум.КемСоздан КАК КемСоздан,
+	ВЫБОР 
+		КОГДА Докум.УчетнаяЗапись = ЗНАЧЕНИЕ(Справочник.УчетныеЗаписиИнтеграции.ПустаяСсылка)
+			ТОГДА Докум.КемСоздан
+		ИНАЧЕ
+			Докум.УчетнаяЗапись
+	КОНЕЦ КАК КемСоздан,
 	Докум.Создан КАК Создан,
 	Докум.КемСохранен КАК КемСохранен,
 	Докум.Сохранен КАК Сохранен,
 	Докум.Фирма КАК Фирма,
-	выразить (Докум.Примечание как строка(100)) КАК Примечание,
+	Докум.Примечание КАК Примечание,
 	Докум.Окончательно КАК Окончательно,
-	Докум.МоментВремени КАК МоментВремени,
+	//Докум.МоментВремени КАК МоментВремени,
 	ВЫБОР
 		КОГДА ЕСТЬNULL(Рег.ДолгПокупателяОстаток, 0) &lt;= 0
 			ТОГДА ""
@@ -185,17 +199,36 @@
 	КОНЕЦ КАК Состояние,
 	Докум.ПроцентПлюс КАК ПроцентПлюс,
 	Докум.ПроцентМинус КАК ПроцентМинус,
-	Докум.Количество КАК Количество
+	Докум.Количество КАК Количество,
+	НЕ ВыбранныеВОтправке.ТоварныйДокумент ЕСТЬ NULL КАК Отправлено
 ИЗ
 	Документ.РасходнаяНакладная КАК Докум
 		ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.Долги.Остатки КАК Рег
 		ПО Докум.Ссылка = Рег.Док
+		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ РАЗЛИЧНЫЕ
+			ВЫРАЗИТЬ(ТоварныеДокументы.ТоварныйДокумент КАК Документ.РасходнаяНакладная) КАК ТоварныйДокумент
+		ИЗ
+			Документ.ОтправкаПеремещений.ТоварныеДокументы КАК ТоварныеДокументы
+		ГДЕ
+			ТоварныеДокументы.Ссылка.Проведен
+			И ТоварныеДокументы.ТоварныйДокумент ССЫЛКА Документ.РасходнаяНакладная) КАК ВыбранныеВОтправке
+		ПО Докум.Ссылка = ВыбранныеВОтправке.ТоварныйДокумент
 ГДЕ
 	ВЫБОР
 			КОГДА &amp;Граница = НЕОПРЕДЕЛЕНО
 				ТОГДА ИСТИНА
 			ИНАЧЕ Докум.Дата &gt; &amp;Граница
 		КОНЕЦ</QueryText>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Отправлено</dcssch:dataPath>
+					<dcssch:field>Отправлено</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отправлено</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
 					<dcssch:dataPath>Примечание</dcssch:dataPath>
 					<dcssch:field>Примечание</dcssch:field>
@@ -379,8 +412,30 @@
 					<dcssch:field>Док</dcssch:field>
 				</Field>
 				<Field xsi:type="dcssch:DataSetFieldField">
-					<dcssch:dataPath>Консигнация</dcssch:dataPath>
-					<dcssch:field>Консигнация</dcssch:field>
+					<dcssch:dataPath>Сборщик</dcssch:dataPath>
+					<dcssch:field>Сборщик</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТоварныйДокумент</dcssch:dataPath>
+					<dcssch:field>ТоварныйДокумент</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Товарный документ</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Комиссия</dcssch:dataPath>
+					<dcssch:field>Комиссия</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СкладКомиссии</dcssch:dataPath>
+					<dcssch:field>СкладКомиссии</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УчетнаяЗапись</dcssch:dataPath>
+					<dcssch:field>УчетнаяЗапись</dcssch:field>
 				</Field>
 				<CalculatedField>
 					<dcssch:dataPath>Ключ</dcssch:dataPath>

@@ -279,15 +279,38 @@
 					<ContextMenu name="ПривязкиЭтоПеревозчикуКонтекстноеМеню" id="45"/>
 					<ExtendedTooltip name="ПривязкиЭтоПеревозчикуРасширеннаяПодсказка" id="87"/>
 				</CheckBoxField>
-				<InputField name="ПривязкиДок" id="22">
-					<DataPath>Объект.Привязки.Док</DataPath>
-					<ReadOnly>true</ReadOnly>
-					<SkipOnInput>true</SkipOnInput>
-					<EditMode>EnterOnInput</EditMode>
-					<Width>20</Width>
-					<ContextMenu name="ПривязкиДокКонтекстноеМеню" id="23"/>
-					<ExtendedTooltip name="ПривязкиДокРасширеннаяПодсказка" id="88"/>
-				</InputField>
+				<ColumnGroup name="ПривязкиГруппаДокументДолга" id="112">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Привязки группа документ долга</v8:content>
+						</v8:item>
+					</Title>
+					<Group>InCell</Group>
+					<ExtendedTooltip name="ПривязкиГруппаДокументДолгаРасширеннаяПодсказка" id="113"/>
+					<ChildItems>
+						<PictureField name="ПривязкиСтатусПроведения" id="109">
+							<DataPath>Объект.Привязки.СтатусПроведения</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<EditMode>EnterOnInput</EditMode>
+							<ValuesPicture>
+								<xr:Ref>CommonPicture.СостоянияДокументов</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</ValuesPicture>
+							<ContextMenu name="ПривязкиСтатусПроведенияКонтекстноеМеню" id="110"/>
+							<ExtendedTooltip name="ПривязкиСтатусПроведенияРасширеннаяПодсказка" id="111"/>
+						</PictureField>
+						<InputField name="ПривязкиДок" id="22">
+							<DataPath>Объект.Привязки.Док</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<SkipOnInput>true</SkipOnInput>
+							<EditMode>EnterOnInput</EditMode>
+							<Width>20</Width>
+							<ContextMenu name="ПривязкиДокКонтекстноеМеню" id="23"/>
+							<ExtendedTooltip name="ПривязкиДокРасширеннаяПодсказка" id="88"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
 				<InputField name="ПривязкиИнвойсПоставщика" id="106">
 					<DataPath>Объект.Привязки.ИнвойсПоставщика</DataPath>
 					<EditMode>EnterOnInput</EditMode>
@@ -407,7 +430,24 @@
 			</Type>
 			<MainAttribute>true</MainAttribute>
 			<Columns>
-				<AdditionalColumns table="Объект.Привязки"/>
+				<AdditionalColumns table="Объект.Привязки">
+					<Column name="СтатусПроведения" id="1">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Статус проведения</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:decimal</v8:Type>
+							<v8:NumberQualifiers>
+								<v8:Digits>1</v8:Digits>
+								<v8:FractionDigits>0</v8:FractionDigits>
+								<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+							</v8:NumberQualifiers>
+						</Type>
+					</Column>
+				</AdditionalColumns>
 			</Columns>
 		</Attribute>
 		<Attribute name="МожноСуммаДокумента" id="2">

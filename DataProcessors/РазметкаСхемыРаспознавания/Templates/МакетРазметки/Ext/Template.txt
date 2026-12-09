@@ -1,0 +1,526 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta charset="utf-8">
+<style type="text/css">
+	html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: Arial, sans-serif; font-size: 13px; color: #222; }
+	#side { position: absolute; left: 0; top: 0; bottom: 0; width: 270px; overflow: auto; background: #f4f4f4; border-right: 1px solid #ccc; }
+	#view { position: absolute; left: 271px; right: 0; top: 0; bottom: 0; overflow: auto; background: #888; }
+	#page { position: relative; margin: 10px; background: #fff; box-shadow: 0 0 6px #333; }
+	#img { display: block; width: 100%; -ms-user-select: none; user-select: none; }
+	#layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; cursor: crosshair; }
+	.pad { padding: 8px 10px; }
+	.grp { margin: 10px 0 4px 0; font-weight: bold; color: #555; text-transform: uppercase; font-size: 11px; }
+	.row { padding: 4px 6px; margin: 1px 0; border: 1px solid transparent; cursor: pointer; white-space: nowrap; }
+	.row:hover { background: #e8e8e8; }
+	.row.act { background: #fff; border-color: #666; }
+	.sw { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: middle; border: 1px solid #555; }
+	.tit { display: inline-block; vertical-align: middle; width: 120px; overflow: hidden; text-overflow: ellipsis; }
+	.st { display: inline-block; vertical-align: middle; width: 42px; color: #777; font-size: 11px; }
+	.clr { color: #b00; padding: 0 4px; }
+	.qm { display: inline-block; width: 14px; height: 14px; line-height: 14px; margin-left: 2px; border: 1px solid #888; border-radius: 8px; text-align: center; font-size: 10px; font-weight: bold; color: #555; background: #fff; vertical-align: middle; }
+	.qm.on { background: #ffd633; border-color: #b39700; }
+	.help { margin: 0 0 4px 22px; padding: 6px 8px; border: 1px solid #d6c24d; background: #fffbe0; color: #444; font-size: 12px; line-height: 1.35; white-space: normal; }
+	.w { position: absolute; border: 1px solid rgba(0, 0, 0, 0.10); }
+	.zone { position: absolute; border-width: 2px; border-style: solid; }
+	.zone .tag { position: absolute; left: -2px; top: -16px; padding: 0 4px; font-size: 11px; line-height: 14px; color: #fff; white-space: nowrap; }
+	.sel { position: absolute; border: 2px dashed #000; background: rgba(0, 0, 0, 0.08); }
+	.btn { display: inline-block; padding: 4px 10px; margin: 2px 2px 2px 0; border: 1px solid #888; background: #fff; color: #222; cursor: pointer; text-decoration: none; }
+	#btnDone { display: block; margin: 10px 0 0 0; padding: 8px 10px; text-align: center; font-weight: bold; background: #ffd633; border-color: #b39700; }
+	#btnAuto { display: block; margin: 10px 0 0 0; padding: 8px 10px; text-align: center; font-weight: bold; background: #e7f0ff; white-space: normal; }
+	#btnSave { display: block; margin: 10px 0 0 0; padding: 8px 10px; text-align: center; font-weight: bold; background: #fff; }
+	#btnSave.dirty { color: #c00; border-color: #c00; }
+	#status { margin-top: 8px; min-height: 32px; color: #555; }
+	#status.err { color: #b00; }
+	.hint { color: #666; font-size: 12px; line-height: 1.35; }
+	select { font-size: 12px; }
+</style>
+</head>
+<body>
+<div id="side">
+	<div class="pad">
+		<div class="hint">Выберите поле в списке и выделите мышью область на странице. Выделение можно перерисовать: новая область заменит прежнюю.</div>
+		<div id="legend"></div>
+		<div class="grp">Страница</div>
+		<span class="btn" id="prev">&#9664;</span>
+		<span id="pageNo"></span>
+		<span class="btn" id="next">&#9654;</span>
+		<span class="btn" id="zoomOut">&minus;</span>
+		<span class="btn" id="zoomIn">+</span>
+		<div style="margin-top: 6px;"><label><input type="checkbox" id="chkWords" checked> показывать слова</label></div>
+		<div id="formatOptions" style="display:none">
+			<div class="grp">Формат значений</div>
+			<div>Десятичный разделитель:
+				<select id="optDecimal"><option value="auto">авто</option><option value=",">запятая</option><option value=".">точка</option></select>
+			</div>
+			<div style="margin-top: 4px;">Порядок даты:
+				<select id="optDate"><option value="DMY">день-месяц-год</option><option value="MDY">месяц-день-год</option></select>
+			</div>
+		</div>
+		<a class="btn" id="btnAuto" href="#action=propose">Автоматически выстроить схему</a>
+		<a class="btn" id="btnSave" href="#action=save">Сохранить схему</a>
+		<a class="btn" id="btnDone" href="#action=next">Далее</a>
+		<textarea id="bridgePayload" style="display:none"></textarea>
+		<div id="status"></div>
+	</div>
+</div>
+<div id="view"><div id="page"><img id="img" alt=""><div id="layer"></div></div></div>
+
+<script type="text/javascript">
+var DATA = __DATA__;
+
+var FIELDS = [
+	{key: "ПризнакКонтрагента", title: "Признак контрагента", group: "Шапка", color: "#111111", kind: "area", hint: "Необязательно. Обведите устойчивый текст бланка: название фирмы, ИНН или адрес. По нему схема распознавания узнаёт поставщика. Номер, дату, суммы и строки товаров не обводите."},
+	{key: "НомерИнвойсаПоставщика", title: "Номер инвойса", group: "Шапка", color: "#e6194b", kind: "box", hint: "Обведите только номер инвойса (например, INV-17/A) без подписи рядом («Invoice No.», «№»)."},
+	{key: "ДатаИнвойсаПоставщика", title: "Дата инвойса", group: "Шапка", color: "#3cb44b", kind: "box", hint: "Обведите только дату инвойса без подписи рядом («Date», «Invoice date»)."},
+	{key: "СтоимостьДоставки", title: "Стоимость доставки", group: "Шапка", color: "#f58231", kind: "box", hint: "Обведите число — стоимость доставки. Если в инвойсах этого поставщика доставки нет, не размечайте."},
+	{key: "Итого", title: "Итого", group: "Шапка", color: "#911eb4", kind: "box", hint: "Обведите итоговую сумму инвойса (само число к оплате). Она записывается в сумму в валюте инвойса и сверяется с суммой строк."},
+	{key: "ЗаголовокТаблицы", title: "Заголовок 1 страницы", group: "Таблица", color: "#33cccc", kind: "area", hint: "Обведите на первой странице сверху область, предшествующую списку с товарами (включая заголовки колонок Description, Qty, Price). Сами товары не включайте в эту область. Разбор строк на первой странице начнётся под нижней границей обведённой области. Ширина не важна."},
+	{key: "ЗаголовокПоследующихСтраниц", title: "Заголовок след. страниц", group: "Таблица", color: "#2a6f97", kind: "area", hint: "Необязательно. Обведите строку заголовков колонок на второй странице, если она стоит иначе, чем на первой. Разбор строк на всех страницах после первой начинается под её нижней границей. Если не размечать, берётся заголовок 1 страницы."},
+	{key: "СтрокаИтогов", title: "Строка итогов", group: "Таблица", color: "#f9a825", kind: "area", hint: "Необязательно. Обведите строку итогов вместе с подписью (Total, Итого, Subtotal). Разбор строк остановится над строкой с такой подписью. Если итога нет, не размечайте."},
+	{key: "Товар", title: "Колонка: Товар", group: "Колонки", color: "#4363d8", kind: "column", hint: "Обведите колонку с наименованиями товаров на всю её ширину, включая переносы названий на другие строки. Значение имеет только ширина: границы не должны заходить на соседние колонки."},
+	{key: "Количество", title: "Колонка: Количество", group: "Колонки", color: "#008080", kind: "column", hint: "Обведите колонку с количеством на всю её ширину. Значение имеет только ширина: не заходите на соседние колонки."},
+	{key: "Цена", title: "Колонка: Цена", group: "Колонки", color: "#9a6324", kind: "column", hint: "Обведите колонку с ценой за единицу на всю её ширину. Значение имеет только ширина: не заходите на соседние колонки."},
+	{key: "Сумма", title: "Колонка: Сумма", group: "Колонки", color: "#d2007f", kind: "column", hint: "Необязательная колонка: сумма по строке. Нужна для проверки «Количество × Цена». Значение имеет только ширина: не заходите на соседние колонки."}
+];
+var HEADER_KEYS = ["НомерИнвойсаПоставщика", "ДатаИнвойсаПоставщика", "СтоимостьДоставки", "Итого"];
+var COLUMN_KEYS = ["Товар", "Количество", "Цена", "Сумма"];
+var AREA_KEYS = ["ЗаголовокТаблицы", "ЗаголовокПоследующихСтраниц", "СтрокаИтогов", "ПризнакКонтрагента"];
+
+var zones = {};
+var legacyTable = false;
+var helpOpen = {};
+var cur = 0;
+var active = FIELDS[0].key;
+var pageWidth = 900;
+
+function byId(id) { return document.getElementById(id); }
+
+function make(tag, cls, parent) {
+	var node = document.createElement(tag);
+	if (cls) { node.className = cls; }
+	if (parent) { parent.appendChild(node); }
+	return node;
+}
+
+function pct(value) { return (value * 100).toFixed(3) + "%"; }
+
+function clamp(value) { return Math.max(0, Math.min(1, value)); }
+
+function round5(value) { return Math.round(value * 100000) / 100000; }
+
+function fieldByKey(key) {
+	for (var i = 0; i < FIELDS.length; i++) {
+		if (FIELDS[i].key === key) { return FIELDS[i]; }
+	}
+	return null;
+}
+
+function rgba(hex, alpha) {
+	var r = parseInt(hex.substr(1, 2), 16), g = parseInt(hex.substr(3, 2), 16), b = parseInt(hex.substr(5, 2), 16);
+	return "rgba(" + r + "," + g + "," + b + "," + alpha + ")";
+}
+
+function setStatus(text, isError) {
+	var node = byId("status");
+	node.innerHTML = "";
+	node.appendChild(document.createTextNode(text || ""));
+	node.className = isError ? "err" : "";
+}
+
+function helpHandler(key) {
+	return function (e) {
+		e = e || window.event;
+		if (e.stopPropagation) { e.stopPropagation(); } else { e.cancelBubble = true; }
+		helpOpen[key] = !helpOpen[key];
+		renderLegend();
+	};
+}
+
+function pickHandler(key) { return function () { active = key; renderLegend(); }; }
+
+function clearHandler(key) {
+	return function (e) {
+		e = e || window.event;
+		if (e.stopPropagation) { e.stopPropagation(); } else { e.cancelBubble = true; }
+		delete zones[key];
+		renderLegend();
+		renderLayer();
+		setSaveDirty(true);
+	};
+}
+
+function renderLegend() {
+	var box = byId("legend");
+	box.innerHTML = "";
+	var group = "";
+	for (var i = 0; i < FIELDS.length; i++) {
+		var field = FIELDS[i];
+		if (field.group !== group) {
+			group = field.group;
+			make("div", "grp", box).appendChild(document.createTextNode(group));
+		}
+		var row = make("div", "row" + (active === field.key ? " act" : ""), box);
+		make("span", "sw", row).style.backgroundColor = field.color;
+		make("span", "tit", row).appendChild(document.createTextNode(field.title));
+		var zone = zones[field.key];
+		make("span", "st", row).appendChild(document.createTextNode(zone ? ("стр. " + zone.page) : "—"));
+		if (zone) {
+			var clear = make("span", "clr", row);
+			clear.innerHTML = "&#10005;";
+			clear.title = "Убрать выделение";
+			clear.onclick = clearHandler(field.key);
+		}
+		var help = make("span", "qm" + (helpOpen[field.key] ? " on" : ""), row);
+		help.appendChild(document.createTextNode("?"));
+		help.title = field.hint;
+		help.onclick = helpHandler(field.key);
+		row.title = field.hint;
+		row.onclick = pickHandler(field.key);
+		if (helpOpen[field.key]) {
+			make("div", "help", box).appendChild(document.createTextNode(field.hint));
+		}
+	}
+}
+
+function currentNumber() { return DATA.pages[cur].number; }
+
+function wordColor(word) {
+	var cx = (word.bbox[0] + word.bbox[2]) / 2, cy = (word.bbox[1] + word.bbox[3]) / 2;
+	var keys = AREA_KEYS.concat(HEADER_KEYS).concat(COLUMN_KEYS);
+	for (var i = 0; i < keys.length; i++) {
+		var zone = zones[keys[i]];
+		if (!zone || zone.page !== currentNumber()) { continue; }
+		var b = zone.bbox;
+		if (cx >= b[0] && cx <= b[2] && cy >= b[1] && cy <= b[3]) { return fieldByKey(keys[i]).color; }
+	}
+	return null;
+}
+
+function placeBox(node, b) {
+	node.style.left = pct(b[0]);
+	node.style.top = pct(b[1]);
+	node.style.width = pct(b[2] - b[0]);
+	node.style.height = pct(b[3] - b[1]);
+}
+
+function renderLayer() {
+	var layer = byId("layer");
+	layer.innerHTML = "";
+	var page = DATA.pages[cur];
+
+	if (byId("chkWords").checked) {
+		for (var i = 0; i < page.words.length; i++) {
+			var word = page.words[i];
+			var node = make("div", "w", layer);
+			placeBox(node, word.bbox);
+			var color = wordColor(word);
+			if (color) {
+				node.style.backgroundColor = rgba(color, 0.35);
+				node.style.borderColor = color;
+			}
+		}
+	}
+
+	for (var j = 0; j < FIELDS.length; j++) {
+		var field = FIELDS[j], zone = zones[field.key];
+		if (!zone || zone.page !== page.number) { continue; }
+		var box = make("div", "zone", layer);
+		placeBox(box, zone.bbox);
+		box.style.borderColor = field.color;
+		var tag = make("div", "tag", box);
+		tag.style.backgroundColor = field.color;
+		tag.appendChild(document.createTextNode(field.title));
+	}
+}
+
+function renderPage() {
+	var page = DATA.pages[cur];
+	byId("img").src = page.image;
+	byId("pageNo").innerHTML = " " + (cur + 1) + " / " + DATA.pages.length + " ";
+	byId("page").style.width = pageWidth + "px";
+	renderLayer();
+}
+
+function nextFieldKey(key) {
+	for (var i = 0; i < FIELDS.length - 1; i++) {
+		if (FIELDS[i].key === key) { return FIELDS[i + 1].key; }
+	}
+	return key;
+}
+
+function setZone(key, bbox) {
+	zones[key] = {page: currentNumber(), bbox: bbox};
+	active = nextFieldKey(key);
+	renderLegend();
+	renderLayer();
+	setStatus("");
+	setSaveDirty(true);
+}
+
+function startDrag(e) {
+	e = e || window.event;
+	var layer = byId("layer");
+	var rect = layer.getBoundingClientRect();
+	if (!rect.width || !rect.height) { return false; }
+	var field = fieldByKey(active);
+	var x0 = clamp((e.clientX - rect.left) / rect.width), y0 = clamp((e.clientY - rect.top) / rect.height);
+	var sel = make("div", "sel", layer);
+	sel.style.borderColor = field.color;
+
+	function box(ev) {
+		var x1 = clamp((ev.clientX - rect.left) / rect.width), y1 = clamp((ev.clientY - rect.top) / rect.height);
+		return [Math.min(x0, x1), Math.min(y0, y1), Math.max(x0, x1), Math.max(y0, y1)];
+	}
+	document.onmousemove = function (ev) {
+		ev = ev || window.event;
+		placeBox(sel, box(ev));
+		return false;
+	};
+	document.onmouseup = function (ev) {
+		ev = ev || window.event;
+		var b = box(ev);
+		document.onmousemove = null;
+		document.onmouseup = null;
+		if (sel.parentNode) { sel.parentNode.removeChild(sel); }
+		if (b[2] - b[0] > 0.004 && b[3] - b[1] > 0.004) {
+			setZone(active, [round5(b[0]), round5(b[1]), round5(b[2]), round5(b[3])]);
+		}
+		return false;
+	};
+	return false;
+}
+
+function buildSchema() {
+	var errors = [], header = {}, columns = {}, i, key, zone;
+	var anyHeader = false, anyColumn = false;
+
+	for (i = 0; i < HEADER_KEYS.length; i++) {
+		zone = zones[HEADER_KEYS[i]];
+		if (zone) { header[HEADER_KEYS[i]] = {page: zone.page, bbox: zone.bbox}; anyHeader = true; }
+	}
+	for (i = 0; i < COLUMN_KEYS.length; i++) {
+		zone = zones[COLUMN_KEYS[i]];
+		if (zone) { columns[COLUMN_KEYS[i]] = [zone.bbox[0], zone.bbox[2]]; anyColumn = true; }
+	}
+
+	var head = zones["ЗаголовокТаблицы"], nextHead = zones["ЗаголовокПоследующихСтраниц"], totalsZone = zones["СтрокаИтогов"], table = null;
+	if (anyColumn || head || nextHead || totalsZone) {
+		var missing = [];
+		if (!head) { missing.push("заголовок 1 страницы"); }
+		var required = ["Товар", "Количество", "Цена"];
+		for (i = 0; i < required.length; i++) {
+			if (!columns[required[i]]) { missing.push("колонка " + required[i]); }
+		}
+		if (missing.length) { errors.push("Для таблицы не размечено: " + missing.join(", ")); }
+
+		var names = [];
+		for (key in columns) { if (columns.hasOwnProperty(key)) { names.push(key); } }
+		for (i = 0; i < names.length; i++) {
+			for (var j = i + 1; j < names.length; j++) {
+				var a = columns[names[i]], b = columns[names[j]];
+				if (a[0] < b[1] && b[0] < a[1]) { errors.push("Колонки " + names[i] + " и " + names[j] + " пересекаются"); }
+			}
+		}
+		if (!errors.length && head) {
+			var nextSource = nextHead || head;
+			table = {
+				header: {page: head.page, bbox: head.bbox, text: textInZone(head)},
+				header_next: {page: nextSource.page, bbox: nextSource.bbox, text: textInZone(nextSource)},
+				columns: columns
+			};
+			if (totalsZone) {
+				var totalsText = textInZone(totalsZone);
+				if (!hasLabel(totalsText)) {
+					errors.push("Строка итогов должна содержать подпись (Total, Итого), а не только число");
+				} else {
+					table.totals = {page: totalsZone.page, bbox: totalsZone.bbox, text: totalsText};
+				}
+			}
+		}
+	}
+	if (!anyHeader && !anyColumn && !head && !nextHead && !totalsZone) { errors.push("Разметьте хотя бы одно поле"); }
+
+	var schema = {
+		version: 2,
+		options: {decimal: byId("optDecimal").value, date_order: byId("optDate").value},
+		header: header
+	};
+	if (table) { schema.table = table; }
+	var sign = zones["ПризнакКонтрагента"];
+	if (sign) {
+		schema.ПризнакКонтрагента = {page: sign.page, bbox: sign.bbox, text: textInZone(sign)};
+	}
+	return {schema: schema, errors: errors};
+}
+
+function loadSchema(schema) {
+	if (!schema || typeof schema !== "object") { return; }
+	var i, key;
+	var options = schema.options || {};
+	if (options.decimal) { byId("optDecimal").value = options.decimal; }
+	if (options.date_order) { byId("optDate").value = options.date_order; }
+	var sign = schema.ПризнакКонтрагента;
+	if (sign && sign.bbox) { zones["ПризнакКонтрагента"] = {page: sign.page, bbox: sign.bbox}; }
+
+	var header = schema.header || {};
+	for (i = 0; i < HEADER_KEYS.length; i++) {
+		key = HEADER_KEYS[i];
+		if (header[key] && header[key].bbox) { zones[key] = {page: header[key].page, bbox: header[key].bbox}; }
+	}
+
+	var table = schema.table;
+	if (!table) { return; }
+	if (table.header && table.header.bbox) {
+		zones["ЗаголовокТаблицы"] = {page: table.header.page, bbox: table.header.bbox};
+		if (table.header_next && table.header_next.bbox && !sameZone(table.header, table.header_next)) {
+			zones["ЗаголовокПоследующихСтраниц"] = {page: table.header_next.page, bbox: table.header_next.bbox};
+		}
+		var columnBottom = 0.92;
+		if (table.totals && table.totals.bbox) {
+			zones["СтрокаИтогов"] = {page: table.totals.page, bbox: table.totals.bbox};
+			if (table.totals.page === table.header.page) { columnBottom = table.totals.bbox[1]; }
+		}
+		placeColumns(table.columns, table.header.page, table.header.bbox[1], columnBottom);
+		return;
+	}
+	if (!table.zones) { return; }
+	var first = null;
+	for (i = 0; i < table.zones.length; i++) {
+		if (table.zones[i].page !== "next" && first === null) { first = table.zones[i]; }
+	}
+	if (first === null) { return; }
+	legacyTable = true;
+	placeColumns(table.columns, first.page, first.y0, first.y1);
+}
+
+function sameZone(left, right) {
+	if (!left || !right || left.page !== right.page || !left.bbox || !right.bbox) { return false; }
+	for (var i = 0; i < 4; i++) {
+		if (Math.abs(left.bbox[i] - right.bbox[i]) > 0.002) { return false; }
+	}
+	return true;
+}
+
+function placeColumns(columns, page, y0, y1) {
+	if (!columns) { return; }
+	for (var i = 0; i < COLUMN_KEYS.length; i++) {
+		var key = COLUMN_KEYS[i];
+		if (columns[key]) {
+			zones[key] = {page: page, bbox: [columns[key][0], y0, columns[key][1], y1]};
+		}
+	}
+}
+
+function pageByNumber(number) {
+	for (var i = 0; i < DATA.pages.length; i++) {
+		if (DATA.pages[i].number === number) { return DATA.pages[i]; }
+	}
+	return null;
+}
+
+function textInZone(zone) {
+	var page = pageByNumber(zone.page);
+	if (!page || !page.words) { return ""; }
+	var b = zone.bbox, words = [], i, w, cx, cy;
+	for (i = 0; i < page.words.length; i++) {
+		w = page.words[i];
+		cx = (w.bbox[0] + w.bbox[2]) / 2;
+		cy = (w.bbox[1] + w.bbox[3]) / 2;
+		if (cx >= b[0] && cx <= b[2] && cy >= b[1] && cy <= b[3]) { words.push(w); }
+	}
+	words.sort(function (left, right) {
+		var dy = ((left.bbox[1] + left.bbox[3]) / 2) - ((right.bbox[1] + right.bbox[3]) / 2);
+		if (Math.abs(dy) > 0.008) { return dy; }
+		return left.bbox[0] - right.bbox[0];
+	});
+	var parts = [];
+	for (i = 0; i < words.length; i++) { parts.push(words[i].text); }
+	return parts.join(" ");
+}
+
+function hasLabel(text) {
+	var parts = (text || "").toLowerCase().split(/[^0-9a-zа-яё]+/);
+	for (var i = 0; i < parts.length; i++) {
+		if (parts[i] && !/^\d+$/.test(parts[i])) { return true; }
+	}
+	return false;
+}
+
+function goToPage(number) {
+	for (var i = 0; i < DATA.pages.length; i++) {
+		if (DATA.pages[i].number === number) { cur = i; return; }
+	}
+}
+
+byId("layer").onmousedown = startDrag;
+byId("img").ondragstart = function () { return false; };
+byId("prev").onclick = function () { if (cur > 0) { cur--; renderPage(); } };
+byId("next").onclick = function () { if (cur < DATA.pages.length - 1) { cur++; renderPage(); } };
+byId("zoomIn").onclick = function () { pageWidth = Math.round(pageWidth * 1.15); byId("page").style.width = pageWidth + "px"; };
+byId("zoomOut").onclick = function () { pageWidth = Math.max(300, Math.round(pageWidth / 1.15)); byId("page").style.width = pageWidth + "px"; };
+byId("chkWords").onclick = renderLayer;
+
+function schemaForBridge(action) {
+	var result = buildSchema();
+	if (result.errors.length) {
+		setStatus(result.errors.join("; "), true);
+		return false;
+	}
+	var payload = JSON.stringify(result.schema);
+	var node = byId("bridgePayload");
+	node.value = payload;
+	node.textContent = payload;
+	setStatus(action === "save" ? "Сохраняю схему..." : "Применяю схему к файлу...");
+	return "#action=" + action;
+}
+
+byId("btnAuto").onmousedown = function () {
+	setStatus("Выстраиваю схему...");
+	this.setAttribute("href", "#action=propose");
+	return true;
+};
+
+byId("btnSave").onmousedown = function () {
+	var href = schemaForBridge("save");
+	if (!href) { return false; }
+	this.setAttribute("href", href);
+	return true;
+};
+
+byId("btnDone").onmousedown = function () {
+	var href = schemaForBridge("next");
+	if (!href) { return false; }
+	this.setAttribute("href", href);
+	return true;
+};
+
+function setSaveDirty(isDirty) {
+	var node = byId("btnSave");
+	if (!node) { return; }
+	node.className = isDirty ? "btn dirty" : "btn";
+}
+
+(function init() {
+	var width = byId("view").clientWidth;
+	pageWidth = width > 340 ? width - 34 : 900;
+	loadSchema(DATA.schema);
+	for (var i = 0; i < FIELDS.length; i++) {
+		if (!zones[FIELDS[i].key]) { active = FIELDS[i].key; break; }
+	}
+	renderLegend();
+	renderPage();
+	if (DATA.draft) {
+		setSaveDirty(true);
+		setStatus("Схема предложена автоматически — проверьте зоны и сохраните");
+	} else if (legacyTable) {
+		setSaveDirty(true);
+		setStatus("Схема старого формата: разметьте заголовок таблицы и, если есть, строку итогов");
+	} else {
+		setSaveDirty(false);
+	}
+})();
+</script>
+</body>
+</html>

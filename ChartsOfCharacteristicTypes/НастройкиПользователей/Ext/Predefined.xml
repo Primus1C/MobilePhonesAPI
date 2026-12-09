@@ -214,6 +214,15 @@
 				</Type>
 				<IsFolder>false</IsFolder>
 			</Item>
+			<Item id="8b3e4fb8-60da-4385-bb49-7a1cd08f2c8c">
+				<Name>СкладПолучателя</Name>
+				<Code>00029</Code>
+				<Description>Склад получателя</Description>
+				<Type>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.СкладыКонтрагентов</v8:Type>
+				</Type>
+				<IsFolder>false</IsFolder>
+			</Item>
 		</ChildItems>
 	</Item>
 	<Item id="aead451f-856b-45cd-b835-cd264632bd11">

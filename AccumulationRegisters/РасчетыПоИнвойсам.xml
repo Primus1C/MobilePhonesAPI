@@ -62,7 +62,7 @@
 							<v8:content>Amount</v8:content>
 						</v8:item>
 					</Synonym>
-					<Comment>Сумма в валюте инвойса закупки</Comment>
+					<Comment>Сумма в валюте инвойса закупки (валюте долга)</Comment>
 					<Type>
 						<v8:Type>xs:decimal</v8:Type>
 						<v8:NumberQualifiers>
@@ -106,7 +106,7 @@
 							<v8:content>Payment amount</v8:content>
 						</v8:item>
 					</Synonym>
-					<Comment/>
+					<Comment>(в баз.валюте)</Comment>
 					<Type>
 						<v8:Type>xs:decimal</v8:Type>
 						<v8:NumberQualifiers>

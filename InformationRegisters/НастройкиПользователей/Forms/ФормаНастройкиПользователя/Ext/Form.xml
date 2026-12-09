@@ -5,8 +5,8 @@
 	<VerticalScroll>useIfNecessary</VerticalScroll>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
+		<Event name="BeforeClose">ПередЗакрытием</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
-		<Event name="OnClose">ПриЗакрытии</Event>
 	</Events>
 	<ChildItems>
 		<UsualGroup name="ГруппаШапка" id="35">
@@ -169,6 +169,9 @@
 					</TypeLink>
 					<ContextMenu name="ДеревоНастроекЗначениеКонтекстноеМеню" id="7"/>
 					<ExtendedTooltip name="ДеревоНастроекЗначениеРасширеннаяПодсказка" id="23"/>
+					<Events>
+						<Event name="OnChange">ДеревоНастроекЗначениеПриИзменении</Event>
+					</Events>
 				</InputField>
 				<CheckBoxField name="ДеревоНастроекЭтоГруппа" id="8">
 					<DataPath>ДеревоНастроек.ЭтоГруппа</DataPath>

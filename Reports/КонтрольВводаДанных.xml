@@ -24,7 +24,7 @@
 				</v8:item>
 			</Synonym>
 			<Comment/>
-			<UseStandardCommands>true</UseStandardCommands>
+			<UseStandardCommands>false</UseStandardCommands>
 			<DefaultForm>Report.КонтрольВводаДанных.Form.ФормаОтчета</DefaultForm>
 			<AuxiliaryForm/>
 			<MainDataCompositionSchema>Report.КонтрольВводаДанных.Template.ОсновнаяСхемаКомпоновкиДанных</MainDataCompositionSchema>
